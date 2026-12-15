@@ -67,9 +67,8 @@ DllCanUnloadNow, DllGetClassObject, DllRegisterServer, DllUnregisterServer
 
 `getPrayer` — `__stdcall` с шестью аргументами; `getNorthQibla` — `__stdcall`
 с одним. `SalaatLocation`, `SalaatMethod`, `SalaatDate` и `SalaatPrayerOut`
-сохраняют раскладку VB6. Смещения и таблица методов — в
-[docs/ABI.md](docs/ABI.md). Отличия от бинарника 2013 года перечислены в
-[docs/FIXES.md](docs/FIXES.md).
+сохраняют раскладку VB6. Смещения, таблица методов и отличия от бинарника
+2013 года описаны в [TECHNICAL.md](TECHNICAL.md).
 
 ## Установка
 
@@ -123,11 +122,11 @@ tests/run.sh
 ## Структура проекта
 
 ```text
-src/       публичный ABI и обёртка над ITL
-itl/       исходники ITL (ревизия в itl/COMMIT.txt)
-docs/      детали ABI и описание поведения
-tests/     регрессионный тест и запуск
-build.sh   скрипт 32-битной сборки
+src/          публичный ABI и обёртка над ITL
+itl/          исходники ITL (ревизия в itl/COMMIT.txt)
+tests/        регрессионный тест и запуск
+TECHNICAL.md  ABI, отличия в поведении и заметки по сборке
+build.sh      скрипт 32-битной сборки
 ```
 
 ## Благодарности

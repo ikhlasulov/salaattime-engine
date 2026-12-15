@@ -65,9 +65,9 @@ DllCanUnloadNow, DllGetClassObject, DllRegisterServer, DllUnregisterServer
 
 `getPrayer` is `__stdcall` with six arguments; `getNorthQibla` is `__stdcall`
 with one. `SalaatLocation`, `SalaatMethod`, `SalaatDate` and
-`SalaatPrayerOut` keep the VB6 layout. Offsets and the method mapping are in
-[docs/ABI.md](docs/ABI.md). Behaviour differences from the 2013 binary are
-listed in [docs/FIXES.md](docs/FIXES.md).
+`SalaatPrayerOut` keep the VB6 layout. Offsets, the method mapping and the
+behaviour differences from the 2013 binary are documented in
+[TECHNICAL.md](TECHNICAL.md).
 
 ## Installation
 
@@ -120,11 +120,11 @@ MinGW and run `dllhost.exe SalaatTime.dll <case>`.
 ## Project structure
 
 ```text
-src/       public ABI and the ITL wrapper
-itl/       bundled ITL sources (revision in itl/COMMIT.txt)
-docs/      ABI details and behaviour notes
-tests/     regression probe and runner
-build.sh   32-bit build script
+src/          public ABI and the ITL wrapper
+itl/          bundled ITL sources (revision in itl/COMMIT.txt)
+tests/        regression probe and runner
+TECHNICAL.md  ABI, behaviour differences and build notes
+build.sh      32-bit build script
 ```
 
 ## Credits
