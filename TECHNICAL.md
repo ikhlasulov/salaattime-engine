@@ -349,16 +349,24 @@ This build:
 ### 4.5 ΔT correction
 
 The original DLL behaves as if `computeDeltaT()` is disabled. ITL added the
-correction on 2013-09-15, after the DLL was built. This build uses the bundled
-ITL source, which applies:
+correction on 2013-09-15, after the DLL was built. This build applies it in
+`getJulianDay()`:
 
 ```c
 JD = JD + (computeDeltaT(date->year) / 86400.0);
 ```
 
-For 2026 the ITL formula yields about 103 seconds. The measured difference for
-Makkah on 15 December 2026 is +1:43 (DLL later than current ITL), which becomes
-+1 or +2 minutes after the application's 30-second rounding.
+Upstream ITL ends its ΔT table in 2017 and extrapolates later years with the
+long-term Meeus parabola. For 2026 that formula gives about 103 seconds, while
+USNO measured about 69.1 seconds. The bundled `computeDeltaT()` is therefore a
+local patch. It uses the Espenak & Meeus polynomials before 1973 and a cubic
+fit to the USNO yearly means for 1973-2025. The fit has an RMS residual of
+0.45 seconds and gives 69.7 seconds for 2026. After 2025 it is an
+extrapolation, not a measurement.
+
+The original DLL has no ΔT at all. The corrected value is about 70 seconds
+before rounding, but refraction and the other differences also affect the
+result.
 
 ### 4.6 Refraction
 

@@ -11,3 +11,12 @@ itl/hijri/, together with the upstream COPYING and AUTHORS files.
 
 Upstream: https://github.com/arabeyes-org/ITL
 License:  GNU LGPL v2.1 (see itl/COPYING)
+
+Local patch
+-----------
+
+itl/prayertime/astro.c contains a local change to computeDeltaT(). Upstream
+ITL ends its table in 2017 and extrapolates with a long-term parabola, which
+gives about 103 s for 2026. The local version uses Espenak & Meeus
+polynomials before 1973 and a cubic fit to USNO yearly means for 1973-2025.
+See TECHNICAL.md section 4.5.
