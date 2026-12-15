@@ -361,8 +361,7 @@ long-term Meeus parabola. For 2026 that formula gives about 103 seconds, while
 USNO measured about 69.1 seconds. The bundled `computeDeltaT()` is therefore a
 local patch. It uses the Espenak & Meeus polynomials before 1973 and a cubic
 fit to the USNO yearly means for 1973-2025. The fit has an RMS residual of
-0.45 seconds and gives 69.7 seconds for 2026. After 2025 it is an
-extrapolation, not a measurement.
+0.45 seconds and gives 69.7 seconds for 2026.
 
 The original DLL has no ΔT at all. The corrected value is about 70 seconds
 before rounding, but refraction and the other differences also affect the

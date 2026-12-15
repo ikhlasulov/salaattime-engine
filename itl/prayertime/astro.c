@@ -166,7 +166,7 @@ double getRefraction(const Location* loc, double sunAlt)
  * long-term parabola that gives about 103 s for 2026. USNO measured 69.1 s.
  * This version uses the Espenak & Meeus polynomials before 1973 and a cubic
  * fit to the USNO yearly means for 1973-2025. The fit has an RMS residual of
- * 0.45 s. After 2025 the cubic is an extrapolation, not a measurement.
+ * 0.45 s.
  *
  * Espenak & Meeus, Five Millennium Canon of Solar Eclipses, NASA/GSFC, 2006.
  * USNO deltat.data and deltat.preds, https://maia.usno.navy.mil/.
