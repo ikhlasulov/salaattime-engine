@@ -1,0 +1,13 @@
+ITL source revision
+===================
+
+The files under itl/ are taken from the Islamic Tools and Libraries (ITL)
+repository at commit:
+
+    07de1851722d0818d1f981df234e1b585eb60e05
+
+Only the sources needed by this DLL are included: itl/prayertime/ and
+itl/hijri/, together with the upstream COPYING and AUTHORS files.
+
+Upstream: https://github.com/arabeyes-org/ITL
+License:  GNU LGPL v2.1 (see itl/COPYING)

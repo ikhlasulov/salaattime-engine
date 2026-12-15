@@ -1,0 +1,161 @@
+<p align="center">
+  <img src="README/logo.png" alt="Salaat Time Engine" width="160"/>
+</p>
+
+<h1 align="center">Salaat Time Engine</h1>
+
+<p align="center">
+  Prayer-time engine for Salaat Time 3.0.<br>
+  Native C DLL built on the Islamic Tools and Libraries (ITL).
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"/></a>
+  <a href="itl/COPYING"><img src="https://img.shields.io/badge/ITL-LGPL--2.1-orange.svg" alt="ITL: LGPL-2.1"/></a>
+  <a href="https://www.gnu.org/software/make/"><img src="https://img.shields.io/badge/build-MinGW%20%2F%20zig-007ACC" alt="Build: MinGW / zig"/></a>
+  <a href="https://github.com/ikhlasulov/salaattime-engine/releases"><img src="https://img.shields.io/github/v/release/ikhlasulov/salaattime-engine?label=release" alt="Latest release"/></a>
+</p>
+
+<p align="center">
+  <a href="README.md">English</a> · <a href="README.ru.md">Русский</a>
+</p>
+
+## Overview
+
+**Salaat Time Engine** is a 32-bit Windows DLL that calculates prayer times for
+**Salaat Time 3.0**. It is a drop-in replacement for the original
+`SalaatTime.dll`: the same six exports, the same VB6 structures and the same
+`__stdcall` interface, so the unmodified application loads it without changes.
+
+The engine is built from the Islamic Tools and Libraries (ITL) sources bundled
+in `itl/`. The wrapper in `src/` translates the application's packed VB6
+`Method` structure field by field, keeps the signed Qibla convention the UI
+expects and caches one day of results.
+
+This repository contains the engine DLL only. The VB6 application, the city
+database and the installer are separate parts of the reconstruction.
+
+## Features
+
+- **Original interface**: `getPrayer`, `getNorthQibla` and four COM stubs, all
+  32-bit `__stdcall`.
+- **Calculation methods**: Custom, Egyptian, Karachi Shafi, Karachi Hanafi,
+  ISNA, MWL and Umm al-Qura, with Shafi/Hanafi Asr.
+- **Umm al-Qura**: official 18.5° Fajr angle and 90 minutes for Ishaa after
+  Maghrib.
+- **Custom angles**: user-supplied Fajr and Ishaa angles are preserved, and
+  method changes do not leave values from the previous method behind.
+- **High latitudes**: ITL extreme-latitude methods 0..15, with `0` meaning no
+  correction.
+- **Qibla**: the signed angle expected by the unmodified UI, so the compass
+  shows the correct direction.
+- **Astronomy**: VSOP87-based ITL engine with ΔT correction.
+- **Long dates**: no `time_t` or 32-bit epoch, so dates after 2038 work.
+- **App-local**: no `regsvr32`, no TypeLib and no administrator rights.
+
+## Compatibility
+
+**Salaat Time Engine 3.1.0** replaces the original 2013 `SalaatTime.dll` and
+exports the same six names:
+
+```text
+getPrayer, getNorthQibla,
+DllCanUnloadNow, DllGetClassObject, DllRegisterServer, DllUnregisterServer
+```
+
+`getPrayer` is `__stdcall` with six arguments; `getNorthQibla` is `__stdcall`
+with one. `SalaatLocation`, `SalaatMethod`, `SalaatDate` and
+`SalaatPrayerOut` keep the VB6 layout. Offsets and the method mapping are in
+[docs/ABI.md](docs/ABI.md). Behaviour differences from the 2013 binary are
+listed in [docs/FIXES.md](docs/FIXES.md).
+
+## Installation
+
+Download `SalaatTime.dll` from
+[Releases](https://github.com/ikhlasulov/salaattime-engine/releases) and copy
+it next to `SalaatTime.exe`:
+
+```text
+C:\Program Files (x86)\Salaat Time\SalaatTime.dll
+```
+
+Windows loads an app-local DLL before a system copy. No registration is
+needed: the application loads the DLL with `LoadLibrary`.
+
+The original installer also placed a copy in `C:\Windows\SysWOW64` (64-bit
+Windows) or `C:\Windows\System32` (32-bit Windows). That copy is optional; the
+app-local DLL takes precedence, and the old system copy can be removed.
+
+## Updating
+
+Replace `SalaatTime.dll` with the new release and restart Salaat Time. The DLL
+does not store configuration, so replacing the file does not change
+application settings.
+
+## Building from source
+
+Requirements: Linux with `i686-w64-mingw32-gcc` (MinGW-w64) or `zig`; or
+Windows with MinGW-w64. A host `gcc` cannot produce a Windows PE DLL.
+
+```bash
+git clone https://github.com/ikhlasulov/salaattime-engine.git
+cd salaattime-engine
+./build.sh
+```
+
+Output: `build/SalaatTime.dll` (32-bit). The script selects `zig cc` first,
+then `i686-w64-mingw32-gcc`. For an `OutputDebugString` trace, run
+`TRACE=1 ./build.sh`.
+
+Tests on Linux with Wine:
+
+```bash
+tests/run.sh
+```
+
+The probe covers 16 cases: built-in methods, custom angles, polar latitudes,
+Qibla and dates around 2038 and 2100. On Windows, build `tests/dllhost.c` with
+MinGW and run `dllhost.exe SalaatTime.dll <case>`.
+
+## Project structure
+
+```text
+src/       public ABI and the ITL wrapper
+itl/       bundled ITL sources (revision in itl/COMMIT.txt)
+docs/      ABI details and behaviour notes
+tests/     regression probe and runner
+build.sh   32-bit build script
+```
+
+## Credits
+
+Salaat Time Engine is a community reconstruction published with permission of
+the original rights holder. It is not an official release and is not
+affiliated with or endorsed by the original authors.
+
+- **Prayer engine**: [Islamic Tools and Libraries (ITL)](itl/) by Arabeyes /
+  Thamer Mahmoud (LGPL-2.1-or-later).
+- **Umm Al-Qura and Hijri code**: Fayez Alhargan (KACST).
+- **Hijri library**: Nadim Shaikli.
+- **Build system**: Samy Al Bahra.
+- **Astronomy**: VSOP87 and Jean Meeus, *Astronomical Algorithms*.
+- **Hijri basis**: Nachum Dershowitz and Edward Reingold, *Calendrical
+  Calculations*; GNU Emacs `cal-islam.el`.
+
+The original Salaat Time application and its assets belong to their
+respective rights holder. See [NOTICE](NOTICE).
+
+## License
+
+Copyright (C) 2026 Ikhlasulov.
+
+The wrapper (`src/`) is free software under the **GNU General Public License,
+version 3 or later**; see [LICENSE](LICENSE). ITL (`itl/`) is distributed
+under the **GNU Lesser General Public License, version 2.1**; see
+[itl/COPYING](itl/COPYING).
+
+## Author
+
+**Ikhlasulov** — [github.com/ikhlasulov](https://github.com/ikhlasulov)
+
+Contributions, bug reports and translations are welcome.

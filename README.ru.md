@@ -1,0 +1,164 @@
+<p align="center">
+  <img src="README/logo.png" alt="Salaat Time Engine" width="160"/>
+</p>
+
+<h1 align="center">Salaat Time Engine</h1>
+
+<p align="center">
+  Движок расчёта времени молитв для Salaat Time 3.0.<br>
+  Нативная DLL на C, построенная на Islamic Tools and Libraries (ITL).
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="Лицензия: GPL v3"/></a>
+  <a href="itl/COPYING"><img src="https://img.shields.io/badge/ITL-LGPL--2.1-orange.svg" alt="ITL: LGPL-2.1"/></a>
+  <a href="https://www.gnu.org/software/make/"><img src="https://img.shields.io/badge/build-MinGW%20%2F%20zig-007ACC" alt="Сборка: MinGW / zig"/></a>
+  <a href="https://github.com/ikhlasulov/salaattime-engine/releases"><img src="https://img.shields.io/github/v/release/ikhlasulov/salaattime-engine?label=release" alt="Последний релиз"/></a>
+</p>
+
+<p align="center">
+  <a href="README.md">English</a> · <a href="README.ru.md">Русский</a>
+</p>
+
+## Обзор
+
+**Salaat Time Engine** — 32-битная Windows DLL, которая рассчитывает время
+молитв для **Salaat Time 3.0**. Это drop-in замена оригинальной
+`SalaatTime.dll`: те же шесть экспортов, те же VB6-структуры и тот же
+интерфейс `__stdcall`, поэтому немодифицированное приложение загружает её без
+изменений.
+
+Движок собран из исходников Islamic Tools and Libraries (ITL), которые лежат
+в `itl/`. Обёртка в `src/` преобразует упакованную VB6-структуру `Method`
+поле за полем, сохраняет знаковую конвенцию Киблы, которую ожидает интерфейс,
+и кэширует результаты на один день.
+
+Репозиторий содержит только DLL движка. Само VB6-приложение, база городов и
+установщик — отдельные части реконструкции.
+
+## Возможности
+
+- **Оригинальный интерфейс**: `getPrayer`, `getNorthQibla` и четыре COM-заглушки,
+  все 32-битные `__stdcall`.
+- **Методы расчёта**: Custom, Egyptian, Karachi Shafi, Karachi Hanafi, ISNA,
+  MWL и Umm al-Qura, с мазхабом Shafi/Hanafi для Асра.
+- **Umm al-Qura**: официальный угол Фаджра 18.5° и 90 минут для Иши после
+  Магриба.
+- **Свои углы**: заданные пользователем углы Фаджра и Иши сохраняются, а смена
+  метода не оставляет значения предыдущего метода.
+- **Высокие широты**: методы экстремальных широт ITL 0..15, где `0` — без
+  коррекции.
+- **Кибла**: знаковый угол, который ожидает немодифицированный интерфейс,
+  поэтому компас показывает правильное направление.
+- **Астрономия**: движок ITL на основе VSOP87 с поправкой ΔT.
+- **Дальние даты**: нет `time_t` и 32-битного epoch, поэтому даты после 2038
+  работают.
+- **App-local**: без `regsvr32`, без TypeLib и без прав администратора.
+
+## Совместимость
+
+**Salaat Time Engine 3.1.0** заменяет оригинальную `SalaatTime.dll` 2013 года
+и экспортирует те же шесть имён:
+
+```text
+getPrayer, getNorthQibla,
+DllCanUnloadNow, DllGetClassObject, DllRegisterServer, DllUnregisterServer
+```
+
+`getPrayer` — `__stdcall` с шестью аргументами; `getNorthQibla` — `__stdcall`
+с одним. `SalaatLocation`, `SalaatMethod`, `SalaatDate` и `SalaatPrayerOut`
+сохраняют раскладку VB6. Смещения и таблица методов — в
+[docs/ABI.md](docs/ABI.md). Отличия от бинарника 2013 года перечислены в
+[docs/FIXES.md](docs/FIXES.md).
+
+## Установка
+
+Скачайте `SalaatTime.dll` из
+[релизов](https://github.com/ikhlasulov/salaattime-engine/releases) и
+скопируйте рядом с `SalaatTime.exe`:
+
+```text
+C:\Program Files (x86)\Salaat Time\SalaatTime.dll
+```
+
+Windows загружает DLL из папки приложения раньше системной копии.
+Регистрация не нужна: приложение загружает DLL через `LoadLibrary`.
+
+Оригинальный установщик также клал копию в `C:\Windows\SysWOW64` (64-битная
+Windows) или `C:\Windows\System32` (32-битная Windows). Эта копия не
+обязательна: app-local DLL имеет приоритет, а старую системную копию можно
+удалить.
+
+## Обновление
+
+Замените `SalaatTime.dll` файлом из нового релиза и перезапустите Salaat Time.
+DLL не хранит настройки, поэтому замена файла не меняет конфигурацию
+приложения.
+
+## Сборка из исходников
+
+Требования: Linux с `i686-w64-mingw32-gcc` (MinGW-w64) или `zig`; либо Windows
+с MinGW-w64. Обычный хостовый `gcc` не создаёт Windows PE DLL.
+
+```bash
+git clone https://github.com/ikhlasulov/salaattime-engine.git
+cd salaattime-engine
+./build.sh
+```
+
+Результат: `build/SalaatTime.dll` (32-битная). Скрипт выбирает сначала
+`zig cc`, затем `i686-w64-mingw32-gcc`. Для трассировки через
+`OutputDebugString` запустите `TRACE=1 ./build.sh`.
+
+Тесты в Linux с Wine:
+
+```bash
+tests/run.sh
+```
+
+Тест покрывает 16 случаев: встроенные методы, свои углы, полярные широты,
+Киблу и даты вокруг 2038 и 2100. В Windows соберите `tests/dllhost.c` с MinGW
+и запустите `dllhost.exe SalaatTime.dll <case>`.
+
+## Структура проекта
+
+```text
+src/       публичный ABI и обёртка над ITL
+itl/       исходники ITL (ревизия в itl/COMMIT.txt)
+docs/      детали ABI и описание поведения
+tests/     регрессионный тест и запуск
+build.sh   скрипт 32-битной сборки
+```
+
+## Благодарности
+
+Salaat Time Engine — общественная реконструкция, опубликованная с разрешения
+правообладателя. Это не официальный релиз, и проект не связан с авторами
+оригинала и не поддерживается ими.
+
+- **Движок молитв**: [Islamic Tools and Libraries (ITL)](itl/) от Arabeyes /
+  Thamer Mahmoud (LGPL-2.1-or-later).
+- **Умм аль-Кура и хиджра**: Fayez Alhargan (KACST).
+- **Библиотека хиджры**: Nadim Shaikli.
+- **Система сборки**: Samy Al Bahra.
+- **Астрономия**: VSOP87 и Jean Meeus, *Astronomical Algorithms*.
+- **Основа хиджры**: Nachum Dershowitz и Edward Reingold, *Calendrical
+  Calculations*; GNU Emacs `cal-islam.el`.
+
+Оригинальное приложение Salaat Time и его ресурсы принадлежат их
+правообладателю. См. [NOTICE](NOTICE).
+
+## Лицензия
+
+Copyright (C) 2026 Ikhlasulov.
+
+Обёртка (`src/`) — свободное ПО по лицензии **GNU General Public License,
+версия 3 или новее**; см. [LICENSE](LICENSE). ITL (`itl/`) распространяется
+по лицензии **GNU Lesser General Public License, версия 2.1**; см.
+[itl/COPYING](itl/COPYING).
+
+## Автор
+
+**Ikhlasulov** — [github.com/ikhlasulov](https://github.com/ikhlasulov)
+
+Предложения, сообщения об ошибках и переводы приветствуются.
