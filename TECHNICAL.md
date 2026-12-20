@@ -326,8 +326,9 @@ restores the settings owned by the application:
 - Imsaak angle/interval and per-prayer offsets.
 
 Method-controlled fields (`fajrAng`, `ishaaAng`, `fajrInv`, `ishaaInv`) are
-reset on every method selection. Method 3 always sets `mathhab = 2`; other
-methods keep the user's juristic method.
+reset on every method selection. Method 3 is calculated with `mathhab = 2`
+without overwriting the user's setting; other methods keep the user's juristic
+method.
 
 ### 4.4 Extreme-latitude method
 

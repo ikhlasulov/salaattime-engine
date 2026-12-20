@@ -170,8 +170,10 @@ static void apply_method(int midx, SalaatMethod *m) {
     if (midx == 6) m->fajrAng = 18.5;
 
     /* Method 3 is explicitly "Karachi, Hanafi"; other methods keep the
-     * juristic method selected by the user. */
-    m->mathhab    = (midx == 3) ? 2 : user_mathhab;
+     * juristic method selected by the user. Keep the user's value in the
+     * in/out structure so selecting method 3 cannot make it stick for a
+     * later method; the Hanafi override is applied in to_itl_method(). */
+    m->mathhab    = user_mathhab;
     m->round      = user_round;
     m->nearestLat = user_nearLat;
     m->extreme    = user_extreme;
@@ -198,6 +200,9 @@ static void to_itl_method(const SalaatMethod *vbp, Method *itl, int midx) {
     itl->extremeLat = vbp->extremeLat;
     itl->offset   = vbp->offset;
     for (int i = 0; i < 6; i++) itl->offList[i] = vbp->offList[i];
+
+    /* Method 3 is Karachi Hanafi for calculation only. */
+    if (midx == 3) itl->mathhab = 2;
 }
 
 /* ============================================================
