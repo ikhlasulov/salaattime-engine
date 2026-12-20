@@ -55,7 +55,7 @@ database and the installer are separate parts of the reconstruction.
 
 ## Compatibility
 
-**Salaat Time Engine 3.1.1** replaces the original 2013 `SalaatTime.dll` and
+**Salaat Time Engine 3.1.2** replaces the original 2013 `SalaatTime.dll` and
 exports the same six names:
 
 ```text
