@@ -138,8 +138,11 @@ int main(int argc, char **argv)
         int mins = (out[0] == 99 && out[1] == 99) ? INVALID : out[0] * 60 + out[1];
         printf(" %02d:%02d", out[0], out[1]);
         if (mins != c->expected[p - 1]) {
-            printf("[expected %02d:%02d]", c->expected[p - 1] / 60,
-                   c->expected[p - 1] % 60);
+            if (c->expected[p - 1] == INVALID)
+                printf("[expected 99:99]");
+            else
+                printf("[expected %02d:%02d]", c->expected[p - 1] / 60,
+                       c->expected[p - 1] % 60);
             fail = 1;
         }
     }
