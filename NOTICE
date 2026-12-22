@@ -25,6 +25,12 @@ This is a community reconstruction of the Salaat Time engine, published with
 permission of the original rights holder. It is not an official release of
 the original application.
 
+The repository also archives the original SalaatTime.exe binary for
+preservation, together with alternative audio WAV files supplied by the
+repository author. The original SalaatTime.exe and its assets are not covered
+by this repository's GPL license and remain the property of their respective
+rights holder.
+
 The original SalaatTime.dll (file date 2013-03-08) contains a modified version
 of ITL with these differences: getMethod does not initialize the whole
 structure, getAssr has an extra `lat < 0` branch, and the ΔT correction is

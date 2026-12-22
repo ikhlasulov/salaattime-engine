@@ -1,6 +1,7 @@
 build/
 *.dll
 *.exe
+!/SalaatTime.exe
 *.o
 *.obj
 *.lib

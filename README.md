@@ -32,8 +32,10 @@ in `itl/`. The wrapper in `src/` translates the application's packed VB6
 `Method` structure field by field, keeps the signed Qibla convention the UI
 expects and caches one day of results.
 
-This repository contains the engine DLL only. The VB6 application, the city
-database and the installer are separate parts of the reconstruction.
+The repository contains the engine DLL sources and an archival copy of the
+original `SalaatTime.exe` binary with replacement `audio/` files (see
+[Original binary archive](#original-binary-archive)). The city database and
+the installer are separate parts of the reconstruction.
 
 ## Features
 
@@ -68,6 +70,35 @@ with one. `SalaatLocation`, `SalaatMethod`, `SalaatDate` and
 `SalaatPrayerOut` keep the VB6 layout. Offsets, the method mapping and the
 behaviour differences from the 2013 binary are documented in
 [TECHNICAL.md](TECHNICAL.md).
+
+## Original binary archive
+
+For preservation, the repository keeps the unmodified original
+`SalaatTime.exe` from Salaat Time 3.0 together with an alternative `audio/`
+folder of higher-quality adhan and recitation WAV files. They are placed side
+by side at the repository root:
+
+```text
+SalaatTime.exe
+audio/
+  Adhan Al-Nufais.wav
+  Al-Ikhlas Mishary.wav
+  Bismi Allah Mishary.wav
+```
+
+The original application and its bundled assets belong to their respective
+rights holder (see [NOTICE](NOTICE)). The `audio/` files are alternative audio
+provided by the repository author. The archived binary is not covered by the
+GPL license of this repository.
+
+SHA-256 checksums of the archived files:
+
+```text
+9080bfe996d4f1f9fc7b0be2e3189ce6a0810456278d431c70843c94062be7a5  SalaatTime.exe
+cd1ca1973c94f597f609e9962f80eb3b9b6c53624fdf797cbaaa9cf32ebff689  audio/Adhan Al-Nufais.wav
+33a433e10a99480736f7c85110187cafaaabf8c1cd002b7ea0734b92531ad593  audio/Al-Ikhlas Mishary.wav
+fe57dfb7158a0517a1735f560a86ed2f87bc041c6c2bce035063d1db604259f6  audio/Bismi Allah Mishary.wav
+```
 
 ## Installation
 
@@ -125,6 +156,8 @@ itl/          bundled ITL sources (revision in itl/COMMIT.txt)
 tests/        regression probe and runner
 TECHNICAL.md  ABI, behaviour differences and build notes
 build.sh      32-bit build script
+SalaatTime.exe  archived original Salaat Time 3.0 binary
+audio/        alternative adhan and recitation WAV files
 ```
 
 ## Credits
