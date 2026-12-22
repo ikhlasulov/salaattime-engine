@@ -59,7 +59,7 @@
 
 ## Совместимость
 
-**Salaat Time Engine 3.1.2** заменяет оригинальную `SalaatTime.dll` 2013 года
+**Salaat Time Engine 3.1.3** заменяет оригинальную `SalaatTime.dll` 2013 года
 и экспортирует те же шесть имён:
 
 ```text
