@@ -206,13 +206,13 @@ assertions in `src/wrapper.c` check every offset and size at compile time.
 | 3 | nearest latitude, Fajr/Ishaa if invalid |
 | 4 | nearest good day, all prayers |
 | 5 | nearest good day, Fajr/Ishaa if invalid (default) |
-| 6 | 1/7 night, all prayers |
+| 6 | 1/7 night, Fajr/Ishaa always |
 | 7 | 1/7 night, Fajr/Ishaa if invalid |
-| 8 | 1/7 day, all prayers |
+| 8 | 1/7 day, Fajr/Ishaa always |
 | 9 | 1/7 day, Fajr/Ishaa if invalid |
-| 10 | half night, all prayers |
+| 10 | half night, Fajr/Ishaa always |
 | 11 | half night, Fajr/Ishaa if invalid |
-| 12 | min from Shurooq/Maghrib, all prayers |
+| 12 | min from Shurooq/Maghrib, Fajr/Ishaa always |
 | 13 | min from Shurooq/Maghrib, if invalid |
 | 14 | nearest good day if either prayer is invalid |
 | 15 | angle-based if invalid |
