@@ -43,10 +43,23 @@
  * ============================================================ */
 
 _Static_assert(sizeof(SalaatLocation) == 0x38, "SalaatLocation must be 0x38 bytes");
+_Static_assert(offsetof(SalaatLocation, degreeLong) == 0x00, "SalaatLocation.degreeLong must be at +0x00");
+_Static_assert(offsetof(SalaatLocation, degreeLat) == 0x08, "SalaatLocation.degreeLat must be at +0x08");
+_Static_assert(offsetof(SalaatLocation, gmtDiff) == 0x10, "SalaatLocation.gmtDiff must be at +0x10");
 _Static_assert(offsetof(SalaatLocation, dst) == 0x18, "SalaatLocation.dst must be at +0x18");
 _Static_assert(offsetof(SalaatLocation, seaLevel) == 0x20, "SalaatLocation.seaLevel must be at +0x20");
+_Static_assert(offsetof(SalaatLocation, pressure) == 0x28, "SalaatLocation.pressure must be at +0x28");
+_Static_assert(offsetof(SalaatLocation, temperature) == 0x30, "SalaatLocation.temperature must be at +0x30");
 
 _Static_assert(sizeof(SalaatMethod) == 0x74, "SalaatMethod must be 0x74 bytes");
+_Static_assert(offsetof(SalaatMethod, fajrAng) == 0x00, "SalaatMethod.fajrAng must be at +0x00");
+_Static_assert(offsetof(SalaatMethod, ishaaAng) == 0x08, "SalaatMethod.ishaaAng must be at +0x08");
+_Static_assert(offsetof(SalaatMethod, imsaakAng) == 0x10, "SalaatMethod.imsaakAng must be at +0x10");
+_Static_assert(offsetof(SalaatMethod, fajrInv) == 0x18, "SalaatMethod.fajrInv must be at +0x18");
+_Static_assert(offsetof(SalaatMethod, ishaaInv) == 0x1c, "SalaatMethod.ishaaInv must be at +0x1c");
+_Static_assert(offsetof(SalaatMethod, imsaakInv) == 0x20, "SalaatMethod.imsaakInv must be at +0x20");
+_Static_assert(offsetof(SalaatMethod, round) == 0x24, "SalaatMethod.round must be at +0x24");
+_Static_assert(offsetof(SalaatMethod, mathhab) == 0x28, "SalaatMethod.mathhab must be at +0x28");
 _Static_assert(offsetof(SalaatMethod, nearestLat) == 0x2c, "SalaatMethod.nearestLat must be at +0x2c");
 _Static_assert(offsetof(SalaatMethod, extreme) == 0x34, "SalaatMethod.extreme must be at +0x34");
 _Static_assert(offsetof(SalaatMethod, extremeLat) == 0x38, "SalaatMethod.extremeLat must be at +0x38");
@@ -54,7 +67,14 @@ _Static_assert(offsetof(SalaatMethod, offset) == 0x40, "SalaatMethod.offset must
 _Static_assert(offsetof(SalaatMethod, offList) == 0x44, "SalaatMethod.offList must be at +0x44");
 
 _Static_assert(sizeof(SalaatDate) == 0x0c, "SalaatDate must be 0x0c bytes");
+_Static_assert(offsetof(SalaatDate, day) == 0x00, "SalaatDate.day must be at +0x00");
+_Static_assert(offsetof(SalaatDate, month) == 0x04, "SalaatDate.month must be at +0x04");
+_Static_assert(offsetof(SalaatDate, year) == 0x08, "SalaatDate.year must be at +0x08");
 _Static_assert(sizeof(SalaatPrayerOut) == 0x10, "SalaatPrayerOut must be 0x10 bytes");
+_Static_assert(offsetof(SalaatPrayerOut, hour) == 0x00, "SalaatPrayerOut.hour must be at +0x00");
+_Static_assert(offsetof(SalaatPrayerOut, minute) == 0x04, "SalaatPrayerOut.minute must be at +0x04");
+_Static_assert(offsetof(SalaatPrayerOut, second) == 0x08, "SalaatPrayerOut.second must be at +0x08");
+_Static_assert(offsetof(SalaatPrayerOut, isExtreme) == 0x0c, "SalaatPrayerOut.isExtreme must be at +0x0c");
 
 /* ============================================================
  * ITL types and functions

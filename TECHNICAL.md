@@ -194,7 +194,8 @@ alignment:
 | +0x58 | `offList[6]` |
 
 `to_itl_method()` maps the VB6 fields to these offsets explicitly. Static
-assertions in `src/wrapper.c` check every offset and size at compile time.
+assertions in `src/wrapper.c` check the public structure sizes and every field
+offset at compile time.
 
 ### 2.6 Extreme-latitude methods
 
