@@ -245,7 +245,7 @@ The wrapper caches all six prayers for one day. The key is:
 ```
 
 The location is compared field by field because `SalaatLocation` has padding
-after `dst`. The Julian day is a `long long` (about 2,462,000 for 2038). There
+after `dst`. The Julian day is a `long long` (about 2,465,000 for 2038). There
 is no `time_t`, epoch conversion or 32-bit seconds counter anywhere in the
 DLL.
 

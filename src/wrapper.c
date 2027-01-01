@@ -261,7 +261,7 @@ static int location_equal(const SalaatLocation *a, const SalaatLocation *b) {
  * ============================================================ */
 
 /* Julian day number, used as the cache key. 64-bit is deliberate: the value
- * for 2038 is ~2,462,000, and a fixed-width epoch must never creep into the
+ * for 2038 is ~2,465,000, and a fixed-width epoch must never creep into the
  * cache key. */
 static long long julian_day(int day, int month, int year) {
     int a = (14 - month) / 12;
