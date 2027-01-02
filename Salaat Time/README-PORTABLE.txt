@@ -6,6 +6,9 @@ components (MSCOMCTL.OCX, MSCOMCT2.OCX, tabctl32.ocx, MSSTDFMT.DLL and
 SalaatTime.dll) must be registered in COM. They do NOT have to be copied to
 Windows system folders; registration points COM to this folder.
 
+The audio/ subfolder contains alternative athan and recitation WAV files from
+the repository. The original installer does not include it.
+
 Windows
 -------
 1. Right-click Register.bat and choose "Run as administrator".

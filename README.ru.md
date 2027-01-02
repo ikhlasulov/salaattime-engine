@@ -85,7 +85,7 @@ DllCanUnloadNow, DllGetClassObject, DllRegisterServer, DllUnregisterServer
 SalaatTime.exe
 SalaatTime.xml
 audio/
-  Adhan Al-Nufais.wav
+  Athan Al-Nufais.wav
   Al-Ikhlas Mishary.wav
   Bismi Allah Mishary.wav
 ```
@@ -100,7 +100,7 @@ SHA-256 архивных файлов и данных:
 ```text
 9080bfe996d4f1f9fc7b0be2e3189ce6a0810456278d431c70843c94062be7a5  SalaatTime.exe
 7129988920488259fb845330a44059071d8d0fc82ee5ae03893c834d6686e51b  SalaatTime.xml
-cd1ca1973c94f597f609e9962f80eb3b9b6c53624fdf797cbaaa9cf32ebff689  audio/Adhan Al-Nufais.wav
+cd1ca1973c94f597f609e9962f80eb3b9b6c53624fdf797cbaaa9cf32ebff689  audio/Athan Al-Nufais.wav
 33a433e10a99480736f7c85110187cafaaabf8c1cd002b7ea0734b92531ad593  audio/Al-Ikhlas Mishary.wav
 fe57dfb7158a0517a1735f560a86ed2f87bc041c6c2bce035063d1db604259f6  audio/Bismi Allah Mishary.wav
 ```
@@ -110,8 +110,9 @@ fe57dfb7158a0517a1735f560a86ed2f87bc041c6c2bce035063d1db604259f6  audio/Bismi Al
 ### Портативная сборка
 
 В репозитории есть портативная сборка в папке `Salaat Time/`. В ней лежат
-`SalaatTime.exe`, `SalaatTime.xml`, последняя `SalaatTime.dll` и необходимые
-файлы среды выполнения VB6/OLE и OCX.
+`SalaatTime.exe`, `SalaatTime.xml`, последняя `SalaatTime.dll`, необходимые
+файлы среды выполнения VB6/OLE и OCX, а также альтернативная папка `audio/`
+с WAV-файлами азана и чтения.
 
 Файлы необязательно копировать в системные папки Windows, но компоненты
 VB6/ActiveX (`MSCOMCTL.OCX`, `MSCOMCT2.OCX`, `tabctl32.ocx`, `MSSTDFMT.DLL`

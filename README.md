@@ -78,14 +78,14 @@ behaviour differences from the 2013 binary are documented in
 
 For preservation, the repository keeps the unmodified original
 `SalaatTime.exe` from Salaat Time 3.0 together with the city database
-`SalaatTime.xml` and an alternative `audio/` folder of higher-quality adhan
+`SalaatTime.xml` and an alternative `audio/` folder of higher-quality athan
 and recitation WAV files. They are placed side by side at the repository root:
 
 ```text
 SalaatTime.exe
 SalaatTime.xml
 audio/
-  Adhan Al-Nufais.wav
+  Athan Al-Nufais.wav
   Al-Ikhlas Mishary.wav
   Bismi Allah Mishary.wav
 ```
@@ -100,7 +100,7 @@ SHA-256 checksums of the archived and data files:
 ```text
 9080bfe996d4f1f9fc7b0be2e3189ce6a0810456278d431c70843c94062be7a5  SalaatTime.exe
 7129988920488259fb845330a44059071d8d0fc82ee5ae03893c834d6686e51b  SalaatTime.xml
-cd1ca1973c94f597f609e9962f80eb3b9b6c53624fdf797cbaaa9cf32ebff689  audio/Adhan Al-Nufais.wav
+cd1ca1973c94f597f609e9962f80eb3b9b6c53624fdf797cbaaa9cf32ebff689  audio/Athan Al-Nufais.wav
 33a433e10a99480736f7c85110187cafaaabf8c1cd002b7ea0734b92531ad593  audio/Al-Ikhlas Mishary.wav
 fe57dfb7158a0517a1735f560a86ed2f87bc041c6c2bce035063d1db604259f6  audio/Bismi Allah Mishary.wav
 ```
@@ -110,8 +110,9 @@ fe57dfb7158a0517a1735f560a86ed2f87bc041c6c2bce035063d1db604259f6  audio/Bismi Al
 ### Portable build
 
 The repository includes a portable build in the `Salaat Time/` folder. It
-contains `SalaatTime.exe`, `SalaatTime.xml`, the latest `SalaatTime.dll` and
-the required VB6/OLE runtime and OCX files.
+contains `SalaatTime.exe`, `SalaatTime.xml`, the latest `SalaatTime.dll`, the
+required VB6/OLE runtime and OCX files, and the alternative `audio/` folder
+with athan and recitation WAV files.
 
 The files do not have to be copied into Windows system folders, but the
 VB6/ActiveX components (`MSCOMCTL.OCX`, `MSCOMCT2.OCX`, `tabctl32.ocx`,
@@ -192,7 +193,7 @@ build.sh      32-bit build script
 SalaatTime.exe  archived original Salaat Time 3.0 binary
 SalaatTime.xml  city database
 Salaat Time/  portable build (application, database, runtime, engine DLL and launchers)
-audio/        alternative adhan and recitation WAV files
+audio/        alternative athan and recitation WAV files
 ```
 
 ## Credits
