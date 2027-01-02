@@ -32,10 +32,11 @@ in `itl/`. The wrapper in `src/` translates the application's packed VB6
 `Method` structure field by field, keeps the signed Qibla convention the UI
 expects and caches one day of results.
 
-The repository contains the engine DLL sources and an archival copy of the
-original `SalaatTime.exe` binary with replacement `audio/` files (see
-[Original binary archive](#original-binary-archive)). The city database and
-the installer are separate parts of the reconstruction.
+The repository contains the engine DLL sources, the city database
+(`SalaatTime.xml`) and an archival copy of the original `SalaatTime.exe`
+binary with replacement `audio/` files (see
+[Original binary archive](#original-binary-archive)). The installer is a
+separate part of the reconstruction.
 
 ## Features
 
@@ -74,12 +75,13 @@ behaviour differences from the 2013 binary are documented in
 ## Original binary archive
 
 For preservation, the repository keeps the unmodified original
-`SalaatTime.exe` from Salaat Time 3.0 together with an alternative `audio/`
-folder of higher-quality adhan and recitation WAV files. They are placed side
-by side at the repository root:
+`SalaatTime.exe` from Salaat Time 3.0 together with the city database
+`SalaatTime.xml` and an alternative `audio/` folder of higher-quality adhan
+and recitation WAV files. They are placed side by side at the repository root:
 
 ```text
 SalaatTime.exe
+SalaatTime.xml
 audio/
   Adhan Al-Nufais.wav
   Al-Ikhlas Mishary.wav
@@ -91,10 +93,11 @@ rights holder (see [NOTICE](NOTICE)). The `audio/` files are alternative audio
 provided by the repository author. The archived binary is not covered by the
 GPL license of this repository.
 
-SHA-256 checksums of the archived files:
+SHA-256 checksums of the archived and data files:
 
 ```text
 9080bfe996d4f1f9fc7b0be2e3189ce6a0810456278d431c70843c94062be7a5  SalaatTime.exe
+7129988920488259fb845330a44059071d8d0fc82ee5ae03893c834d6686e51b  SalaatTime.xml
 cd1ca1973c94f597f609e9962f80eb3b9b6c53624fdf797cbaaa9cf32ebff689  audio/Adhan Al-Nufais.wav
 33a433e10a99480736f7c85110187cafaaabf8c1cd002b7ea0734b92531ad593  audio/Al-Ikhlas Mishary.wav
 fe57dfb7158a0517a1735f560a86ed2f87bc041c6c2bce035063d1db604259f6  audio/Bismi Allah Mishary.wav
@@ -112,6 +115,10 @@ C:\Program Files (x86)\Salaat Time\SalaatTime.dll
 
 Windows loads an app-local DLL before a system copy. No registration is
 needed: the application loads the DLL with `LoadLibrary`.
+
+The city database is stored in `SalaatTime.xml` at the repository root; copy
+it next to `SalaatTime.exe` as well if it is not already present in the
+installation folder.
 
 The original installer also placed a copy in `C:\Windows\SysWOW64` (64-bit
 Windows) or `C:\Windows\System32` (32-bit Windows). That copy is optional; the
@@ -157,6 +164,7 @@ tests/        regression probe and runner
 TECHNICAL.md  ABI, behaviour differences and build notes
 build.sh      32-bit build script
 SalaatTime.exe  archived original Salaat Time 3.0 binary
+SalaatTime.xml  city database
 audio/        alternative adhan and recitation WAV files
 ```
 
