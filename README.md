@@ -36,7 +36,8 @@ The repository contains the engine DLL sources, the city database
 (`SalaatTime.xml`) and an archival copy of the original `SalaatTime.exe`
 binary with replacement `audio/` files (see
 [Original binary archive](#original-binary-archive)). The installer is a
-separate part of the reconstruction.
+separate part of the reconstruction. A ready-to-run portable build of the
+application is provided in the `Salaat Time/` folder.
 
 ## Features
 
@@ -105,6 +106,16 @@ fe57dfb7158a0517a1735f560a86ed2f87bc041c6c2bce035063d1db604259f6  audio/Bismi Al
 
 ## Installation
 
+### Ready portable build
+
+The repository includes a ready-to-run portable build in the `Salaat Time/`
+folder. It contains `SalaatTime.exe`, `SalaatTime.xml`, the latest
+`SalaatTime.dll` and the required VB6/OLE runtime and OCX files. Download or
+clone the repository, keep the files in the `Salaat Time/` folder together and
+run `SalaatTime.exe`.
+
+### Updating an existing installation
+
 Download `SalaatTime.dll` from
 [Releases](https://github.com/ikhlasulov/salaattime-engine/releases) and copy
 it next to `SalaatTime.exe`:
@@ -165,6 +176,7 @@ TECHNICAL.md  ABI, behaviour differences and build notes
 build.sh      32-bit build script
 SalaatTime.exe  archived original Salaat Time 3.0 binary
 SalaatTime.xml  city database
+Salaat Time/  ready-to-run portable build (application, database, runtime and engine DLL)
 audio/        alternative adhan and recitation WAV files
 ```
 
