@@ -36,8 +36,9 @@ The repository contains the engine DLL sources, the city database
 (`SalaatTime.xml`) and an archival copy of the original `SalaatTime.exe`
 binary with replacement `audio/` files (see
 [Original binary archive](#original-binary-archive)). The installer is a
-separate part of the reconstruction. A ready-to-run portable build of the
-application is provided in the `Salaat Time/` folder.
+separate part of the reconstruction. A portable build of the application is
+provided in the `Salaat Time/` folder; its VB6/ActiveX components must be
+registered once in COM (see [Portable build](#portable-build)).
 
 ## Features
 
@@ -106,13 +107,27 @@ fe57dfb7158a0517a1735f560a86ed2f87bc041c6c2bce035063d1db604259f6  audio/Bismi Al
 
 ## Installation
 
-### Ready portable build
+### Portable build
 
-The repository includes a ready-to-run portable build in the `Salaat Time/`
-folder. It contains `SalaatTime.exe`, `SalaatTime.xml`, the latest
-`SalaatTime.dll` and the required VB6/OLE runtime and OCX files. Download or
-clone the repository, keep the files in the `Salaat Time/` folder together and
-run `SalaatTime.exe`.
+The repository includes a portable build in the `Salaat Time/` folder. It
+contains `SalaatTime.exe`, `SalaatTime.xml`, the latest `SalaatTime.dll` and
+the required VB6/OLE runtime and OCX files.
+
+The files do not have to be copied into Windows system folders, but the
+VB6/ActiveX components (`MSCOMCTL.OCX`, `MSCOMCT2.OCX`, `tabctl32.ocx`,
+`MSSTDFMT.DLL` and `SalaatTime.dll`) must be registered in COM, otherwise the
+application cannot start on a clean Windows installation or in a fresh Wine
+prefix:
+
+- **Windows:** right-click `Register.bat` and choose
+  *Run as administrator*, then run `SalaatTime.exe`. Run `Register.bat` again
+  if the folder is moved.
+- **Wine:** run `WINE=/path/to/wine ./salaat-time-wine.sh` (or
+  `./salaat-time-wine.sh` if `wine` is in `PATH`). The script registers the
+  components in the current `WINEPREFIX` and starts `SalaatTime.exe`.
+
+The original installer does the same registration and additionally copies
+the runtime/OCX files into `SysWOW64`/`System32` and creates uninstall entries.
 
 ### Updating an existing installation
 
@@ -176,7 +191,7 @@ TECHNICAL.md  ABI, behaviour differences and build notes
 build.sh      32-bit build script
 SalaatTime.exe  archived original Salaat Time 3.0 binary
 SalaatTime.xml  city database
-Salaat Time/  ready-to-run portable build (application, database, runtime and engine DLL)
+Salaat Time/  portable build (application, database, runtime, engine DLL and launchers)
 audio/        alternative adhan and recitation WAV files
 ```
 
